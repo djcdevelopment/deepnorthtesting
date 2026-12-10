@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ./vh — Turnkey Valheim 1.0.21 AI Modding Workbench CLI Wrapper
+# ./vh — Turnkey Valheim 1.0.32 AI Modding Workbench CLI Wrapper
 # ==============================================================================
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

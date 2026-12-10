@@ -1,14 +1,14 @@
 # Deep North Testing (Valheim 1.0)
 > **Autonomous GPU-Enabled Test Harness, Preflight Reflection Audits, Sub-8-Second Boot Loops, & Live Telemetry for Valheim Modding.**
 
-[![Valheim 1.0](https://img.shields.io/badge/Valheim-1.0.21%20(Deep%20North)-blue.svg)](#)
+[![Valheim 1.0](https://img.shields.io/badge/Valheim-1.0.32%20(Deep%20North)-blue.svg)](#)
 [![BepInEx 5](https://img.shields.io/badge/BepInEx-5.4.2202-green.svg)](#)
 [![Hardware Verified](https://img.shields.io/badge/OMEN%20Silicon-Dual%20Arc%20Pro%20B70-purple.svg)](#)
 [![Zero Errors](https://img.shields.io/badge/Status-100%25%20Clean%20Boot%20(0%20Errors)-success.svg)](#)
 [![Archify Verified](https://img.shields.io/badge/System%20Maps-Archify%20Rendered-7C3AED.svg)](#-interactive-archify-system-maps)
 [![Modding 101 Workbench](https://img.shields.io/badge/Valheim%201.0%20Modding%20101-Live%20Workbench-F59E0B.svg)](https://delightful-sand-0451e171e.1.azurestaticapps.net/)
 
-> 🎓 **New to Valheim 1.0 Modding?** Launch the interactive [**Valheim 1.0 Modding 101 Workbench**](https://delightful-sand-0451e171e.1.azurestaticapps.net/) ([GitHub Repo](https://github.com/djcdevelopment/valheim-modding-101)) for step-by-step HarmonyX patterns, `1.0.21` API migration tables, and sub-second `Mono.Cecil` verification workflows.
+> 🎓 **New to Valheim 1.0 Modding?** Launch the interactive [**Valheim 1.0 Modding 101 Workbench**](https://delightful-sand-0451e171e.1.azurestaticapps.net/) ([GitHub Repo](https://github.com/djcdevelopment/valheim-modding-101)) for step-by-step HarmonyX patterns, `1.0.32` API migration tables, and sub-second `Mono.Cecil` verification workflows.
 
 ---
 
@@ -118,8 +118,8 @@ bash tools/switch-profile.sh --switch plugins_local
 # 2. Programmatically assert Chainloader completion and 0 BepInEx/Harmony errors
 .\harness\Assert-CleanBoot.ps1
 
-# 3. Run the full 5-mod isolated boot + packaging matrix for Valheim 1.0.21
-powershell -ExecutionPolicy Bypass -File tools\Invoke-PatchPipeline.ps1 -All -TargetGameVersion 1.0.21
+# 3. Run the full 5-mod isolated boot + packaging matrix for Valheim 1.0.32
+powershell -ExecutionPolicy Bypass -File tools\Invoke-PatchPipeline.ps1 -All -TargetGameVersion 1.0.32
 ```
 
 ---
@@ -181,12 +181,12 @@ Our **Automated `Mono.Cecil` Auditor & Symbol Indexer** ([`tools/Inspector`](./t
 # 1. Build a mod + enforce <Private>false</Private> zero-leak gate + run Mono.Cecil hook/IL audit (~600 ms total)
 bash harness/fast-verify-mod.sh plugins/CartRighter/CartRighter.csproj --receipt /tmp/cartrighter-receipt.json
 
-# 2. Audit an already-compiled plugin DLL directly against Valheim 1.0.21 in ~55 ms
+# 2. Audit an already-compiled plugin DLL directly against Valheim 1.0.32 in ~55 ms
 DOTNET_ROOT=$HOME/.local/share/discengine-dotnet \
   dotnet exec tools/Inspector/bin/Release/net8.0/Inspector.dll \
   --audit-plugin plugins/Unswayed/bin/Release/Unswayed.dll
 
-# 3. Query exact Valheim 1.0.21 method signatures (< 1s) so AI agents never guess stale 0.217 APIs
+# 3. Query exact Valheim 1.0.32 method signatures (< 1s) so AI agents never guess stale 0.217 APIs
 DOTNET_ROOT=$HOME/.local/share/discengine-dotnet \
   dotnet exec tools/Inspector/bin/Release/net8.0/Inspector.dll \
   --query-symbol "SEMan.AddStatusEffect"
@@ -447,15 +447,15 @@ This repository develops and tests sovereign Valheim 1.0 plugins built for perfo
 
 ## ⚡ Valheim Patch Release Pipeline
 
-Whenever Iron Gate deploys a game update, [`tools/Invoke-PatchPipeline.ps1`](./tools/Invoke-PatchPipeline.ps1) runs the compatibility and release-candidate lifecycle across all five published mods (`IsModded`, `SelfieStick`, `Unfaded`, `TotemSentinel`, `Unswayed`). The current gate is Valheim 1.0.21 (Steam build `26249040`).
+Whenever Iron Gate deploys a game update, [`tools/Invoke-PatchPipeline.ps1`](./tools/Invoke-PatchPipeline.ps1) runs the compatibility and release-candidate lifecycle across all five published mods (`IsModded`, `SelfieStick`, `Unfaded`, `TotemSentinel`, `Unswayed`). The current gate is Valheim 1.0.32.
 
-1. **Exact-version and hook audit**: Requires Valheim 1.0.21, hashes the game assembly, and checks every fleet Harmony/reflection surface with Mono.Cecil.
+1. **Exact-version and hook audit**: Requires Valheim 1.0.32, hashes the game assembly, and checks every fleet Harmony/reflection surface with Mono.Cecil.
 2. **Synchronized release builds**: Rejects version drift across DLL metadata, projects, manifests, TOML, and READMEs before compiling.
 3. **Profile Manager runtime matrix**: Boots each mod in an ephemeral synthetic profile and always restores the exact original junction target.
 4. **Evidence and packaging**: Saves raw logs and hashes, then validates the contents of every `tcli` ZIP.
 5. **Protected deployment**: GitHub Actions publishes the exact tested ZIPs only after approval of the `thunderstore-production` environment.
 
-> 📖 **Evidence and operations**: Read the [Valheim 1.0.21 compatibility evidence](./docs/compatibility/valheim-1.0.21.md) and the [pipeline guide](./docs/PATCH_PIPELINE.md).
+> 📖 **Evidence and operations**: Read the [Valheim 1.0.32 compatibility evidence](./docs/compatibility/valheim-1.0.32.md) and the [pipeline guide](./docs/PATCH_PIPELINE.md).
 
 ### 1. Preflight IL Audit
 ```powershell
@@ -464,7 +464,7 @@ powershell -ExecutionPolicy Bypass -File tools\Invoke-PatchPipeline.ps1 -Audit
 
 ### 2. Full compatibility run and package staging
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\Invoke-PatchPipeline.ps1 -All -TargetGameVersion 1.0.21
+powershell -ExecutionPolicy Bypass -File tools\Invoke-PatchPipeline.ps1 -All -TargetGameVersion 1.0.32
 ```
 
 ### 3. Protected release

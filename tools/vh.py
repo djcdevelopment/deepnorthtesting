@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-vh.py — Unified CLI for the Turnkey Valheim 1.0.21 AI Modding Workbench.
+vh.py — Unified CLI for the Turnkey Valheim 1.0.32 AI Modding Workbench.
 
 Works identically inside the Docker container and natively on Linux / Windows / WSL2.
 Supports human-readable terminal output and `--json` structured output for `workbench_server.py`.
@@ -367,7 +367,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         fail_count += 1
         checks.append({"id": "dotnet_sdk", "status": "FAIL", "detail": f".NET 8.0+ SDK required (found: {dotnet_version})"})
 
-    # 2. Valheim 1.0.21 & Inspector Check
+    # 2. Valheim 1.0.32 & Inspector Check
     valheim_info: dict[str, Any] = {
         "found": False,
         "path": str(valheim_dir) if valheim_dir else None,
@@ -381,7 +381,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         valheim_info["found"] = True
         valheim_info["assembly_valheim_sha256"] = sha256_file(asm_path)
         if dotnet_ok:
-            insp = run_inspector([str(valheim_dir), "1.0.21"], dotnet_bin, env)
+            insp = run_inspector([str(valheim_dir), "1.0.32"], dotnet_bin, env)
             out = insp.stdout + "\n" + insp.stderr
             m_ver = re.search(r"game_version=([^\s]+)", out)
             if m_ver:
@@ -392,7 +392,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             valheim_info["inspector_checks_failed"] = len(fail_lines)
             if insp.returncode == 0 and len(fail_lines) == 0:
                 checks.append({
-                    "id": "valheim_1_0_21_bytecode",
+                    "id": "valheim_1_0_32_bytecode",
                     "status": "PASS",
                     "detail": (
                         f"Valheim {valheim_info['game_version']} verified at {valheim_dir} "
@@ -402,20 +402,20 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             else:
                 fail_count += 1
                 checks.append({
-                    "id": "valheim_1_0_21_bytecode",
+                    "id": "valheim_1_0_32_bytecode",
                     "status": "FAIL",
                     "detail": f"Inspector reported {len(fail_lines)} compatibility failure(s) on {valheim_dir}",
                 })
         else:
             checks.append({
-                "id": "valheim_1_0_21_bytecode",
+                "id": "valheim_1_0_32_bytecode",
                 "status": "PASS",
                 "detail": f"assembly_valheim.dll present at {asm_path}",
             })
     else:
         warn_count += 1
         checks.append({
-            "id": "valheim_1_0_21_bytecode",
+            "id": "valheim_1_0_32_bytecode",
             "status": "WARN",
             "detail": "Valheim Managed DLLs not mounted or discovered yet (set VALHEIM_DIR or mount /mnt/valheim).",
         })
@@ -499,7 +499,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2))
     else:
         print("======================================================================")
-        print("  Valheim 1.0.21 Modding Workbench :: ./vh doctor")
+        print("  Valheim 1.0.32 Modding Workbench :: ./vh doctor")
         print("======================================================================")
         for chk in checks:
             tag = f"[{chk['status']}]"
@@ -610,7 +610,7 @@ def cmd_api_search(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2))
     else:
         if not found:
-            print(f"[NOT_FOUND] No Valheim 1.0.21 symbols matched '{query}'.", file=sys.stderr)
+            print(f"[NOT_FOUND] No Valheim 1.0.32 symbols matched '{query}'.", file=sys.stderr)
             return 1
         if csharp_stub:
             print(csharp_stub)
@@ -757,7 +757,7 @@ def cmd_fork(args: argparse.Namespace) -> int:
     manifest["name"] = mod_name
     manifest.setdefault("version_number", "1.0.0")
     manifest.setdefault("website_url", "https://github.com/djcdevelopment/valheim-modding-101")
-    manifest["description"] = f"{mod_name} — Valheim 1.0.21 (Deep North) BepInEx plugin forked from {resolved_archetype}."
+    manifest["description"] = f"{mod_name} — Valheim 1.0.32 (Deep North) BepInEx plugin forked from {resolved_archetype}."
     manifest.setdefault("dependencies", ["denikson-BepInExPack_Valheim-5.4.2202"])
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
@@ -1003,7 +1003,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         if receipt["status"] == "PASS":
             print(
                 f"[PASS] {receipt['mod_name']}: built ({receipt['dll_size_bytes']} B in {receipt['build_ms']} ms) "
-                f"& verified 1.0.21 bytecode ({receipt['cecil_audit_ms']} ms, 0 leaked DLLs)"
+                f"& verified 1.0.32 bytecode ({receipt['cecil_audit_ms']} ms, 0 leaked DLLs)"
             )
             for line in receipt.get("inspector_output", []):
                 if "[PASS]" in line or "[Summary]" in line:
@@ -1208,7 +1208,7 @@ def cmd_profiles(args: argparse.Namespace) -> int:
         print(json.dumps(state, indent=2))
     else:
         print("======================================================================")
-        print("  Valheim 1.0.21 Modding Workbench :: ./vh profiles")
+        print("  Valheim 1.0.32 Modding Workbench :: ./vh profiles")
         print("======================================================================")
         print(f"  Valheim Root   : {state['valheim_dir']}")
         print(f"  Active Profile : {state['active_profile']} (Symlink: {state['is_symlink']})")
@@ -1272,7 +1272,7 @@ def package_mod_internal(target: str, explicit_valheim_dir: str | None = None) -
             "name": mod_name,
             "version_number": "1.0.0",
             "website_url": "https://github.com/djcdevelopment/valheim-modding-101",
-            "description": f"{mod_name} — Valheim 1.0.21 (Deep North) BepInEx plugin.",
+            "description": f"{mod_name} — Valheim 1.0.32 (Deep North) BepInEx plugin.",
             "dependencies": ["denikson-BepInExPack_Valheim-5.4.2202"],
         }
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -1561,16 +1561,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="vh",
-        description="Valheim 1.0.21 AI Modding Workbench Unified CLI",
+        description="Valheim 1.0.32 AI Modding Workbench Unified CLI",
         parents=[common],
     )
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     # a. doctor
-    sub.add_parser("doctor", parents=[common], help="Verify .NET SDK, Valheim 1.0.21, BepInEx, Save Vault & profiles")
+    sub.add_parser("doctor", parents=[common], help="Verify .NET SDK, Valheim 1.0.32, BepInEx, Save Vault & profiles")
 
     # b. api-search
-    p_search = sub.add_parser("api-search", parents=[common], help="Query Valheim 1.0.21 Mono.Cecil bytecode index")
+    p_search = sub.add_parser("api-search", parents=[common], help="Query Valheim 1.0.32 Mono.Cecil bytecode index")
     p_search.add_argument("query", help="Type or Type.Member query (e.g. 'SEMan.AddStatusEffect')")
     p_search.add_argument("--decompile", action="store_true", help="Include full ILSpy decompiled C# if ilspycmd is available")
 
@@ -1583,7 +1583,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fork.add_argument("--force", action="store_true", help="Overwrite existing destination directory")
 
     # d. audit
-    p_audit = sub.add_parser("audit", parents=[common], help="Compile, check <Private>false, and run Mono.Cecil 1.0.21 audit")
+    p_audit = sub.add_parser("audit", parents=[common], help="Compile, check <Private>false, and run Mono.Cecil 1.0.32 audit")
     p_audit.add_argument("target", help="Mod name in my-mods/, archetype name, directory, .csproj, or .dll")
 
     # e. hot-swap

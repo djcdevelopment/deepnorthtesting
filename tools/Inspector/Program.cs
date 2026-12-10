@@ -176,10 +176,11 @@ internal static class Program
                         outCs = args[i + 1];
                     }
                 }
-                string rendered = RenderSymbolStub(modules, query);
+                string gameVersion = TryReadGameVersion(modules);
+                string rendered = RenderSymbolStub(modules, query, gameVersion);
                 if (string.IsNullOrEmpty(rendered))
                 {
-                    Fail($"Symbol not found in Valheim 1.0.21 assemblies: {query}");
+                    Fail($"Symbol not found in Valheim {gameVersion} assemblies: {query}");
                     return 1;
                 }
                 if (!string.IsNullOrEmpty(outCs))
@@ -312,7 +313,7 @@ internal static class Program
         };
     }
 
-    private static string RenderSymbolStub(List<ModuleDefinition> modules, string query)
+    private static string RenderSymbolStub(List<ModuleDefinition> modules, string query, string gameVersion)
     {
         string typePart = query;
         string? memberFilter = null;
@@ -333,13 +334,13 @@ internal static class Program
             return string.Empty;
         }
 
-        return RenderTypeToCSharp(type, memberFilter);
+        return RenderTypeToCSharp(type, gameVersion, memberFilter);
     }
 
-    private static string RenderTypeToCSharp(TypeDefinition type, string? memberFilter = null)
+    private static string RenderTypeToCSharp(TypeDefinition type, string gameVersion, string? memberFilter = null)
     {
         StringBuilder sb = new();
-        sb.AppendLine($"// Valheim 1.0.21 Ground-Truth Bytecode Stub ({type.Module.Name})");
+        sb.AppendLine($"// Valheim {gameVersion} Ground-Truth Bytecode Stub ({type.Module.Name})");
         sb.AppendLine($"// Type: {type.FullName} (Base: {type.BaseType?.Name ?? "none"})");
         sb.AppendLine("using System;");
         sb.AppendLine("using System.Collections.Generic;");
@@ -481,7 +482,7 @@ internal static class Program
             {
                 continue;
             }
-            string csText = RenderTypeToCSharp(td);
+            string csText = RenderTypeToCSharp(td, version);
             string csPath = Path.Combine(classesDir, $"{td.Name}.cs");
             File.WriteAllText(csPath, csText, new UTF8Encoding(false));
             dumpedFiles++;
@@ -500,7 +501,7 @@ internal static class Program
 
         var catalog = new
         {
-            schema = "valheim-1.0.21-bytecode-index.v1",
+            schema = $"valheim-{version}-bytecode-index.v1",
             game_version = version,
             assembly_valheim_sha256 = sha256,
             classes_dumped = dumpedFiles,
@@ -521,7 +522,7 @@ internal static class Program
 
     private static void AuditSinglePlugin(string pluginPath, List<ModuleDefinition> gameModules)
     {
-        string gameVersion = ReadGameVersion(gameModules.Single(m => m.Name == "assembly_valheim.dll"));
+        string gameVersion = TryReadGameVersion(gameModules);
         Console.WriteLine($"\n[+] Auditing plugin assembly: {pluginPath}");
         try
         {
@@ -532,10 +533,10 @@ internal static class Program
             foreach (TypeDefinition type in plugin.GetTypes())
             {
                 TypeReference? inheritedTarget = ExtractHarmonyTargetType(type.CustomAttributes);
-                VerifyHarmonyAttributes(type.CustomAttributes, type.FullName, null, gameModules, ref harmonyPatchesChecked);
+                VerifyHarmonyAttributes(type.CustomAttributes, type.FullName, null, gameModules, gameVersion, ref harmonyPatchesChecked);
                 foreach (MethodDefinition method in type.Methods)
                 {
-                    VerifyHarmonyAttributes(method.CustomAttributes, $"{type.Name}.{method.Name}", inheritedTarget, gameModules, ref harmonyPatchesChecked);
+                    VerifyHarmonyAttributes(method.CustomAttributes, $"{type.Name}.{method.Name}", inheritedTarget, gameModules, gameVersion, ref harmonyPatchesChecked);
                 }
             }
 
@@ -625,6 +626,7 @@ internal static class Program
         string ownerLabel,
         TypeReference? inheritedTarget,
         List<ModuleDefinition> gameModules,
+        string gameVersion,
         ref int checkedCount)
     {
         TypeReference? classLevelTarget = inheritedTarget;
@@ -660,13 +662,13 @@ internal static class Program
             TypeDefinition? gameType = FindGameType(gameModules, classLevelTarget.Name);
             if (gameType is null)
             {
-                Fail($"[HarmonyPatch] on {ownerLabel}: target type '{classLevelTarget.FullName}' not found in Valheim 1.0.21");
+                Fail($"[HarmonyPatch] on {ownerLabel}: target type '{classLevelTarget.FullName}' not found in Valheim {gameVersion}");
                 return;
             }
             var candidates = gameType.Methods.Where(m => m.Name == classLevelMethod).ToList();
             if (candidates.Count == 0)
             {
-                Fail($"[HarmonyPatch] on {ownerLabel}: target method '{gameType.Name}.{classLevelMethod}' not found in Valheim 1.0.21");
+                Fail($"[HarmonyPatch] on {ownerLabel}: target method '{gameType.Name}.{classLevelMethod}' not found in Valheim {gameVersion}");
                 return;
             }
             if (classLevelArgTypes is not null)
@@ -677,7 +679,7 @@ internal static class Program
                 if (!exactOverload)
                 {
                     string actualSigs = string.Join(" | ", candidates.Select(c => $"({string.Join(", ", c.Parameters.Select(p => FormatTypeName(p.ParameterType)))})"));
-                    Fail($"[HarmonyPatch] on {ownerLabel}: overload '{gameType.Name}.{classLevelMethod}({string.Join(", ", classLevelArgTypes.Select(t => t.Name))})' does not match Valheim 1.0.21 signatures: {actualSigs}");
+                    Fail($"[HarmonyPatch] on {ownerLabel}: overload '{gameType.Name}.{classLevelMethod}({string.Join(", ", classLevelArgTypes.Select(t => t.Name))})' does not match Valheim {gameVersion} signatures: {actualSigs}");
                     return;
                 }
             }
@@ -685,11 +687,17 @@ internal static class Program
             {
                 // Warn/Fail on ambiguous overloads unless all candidates have identical parameter counts or are disambiguated on methods
                 string actualSigs = string.Join(" | ", candidates.Select(c => $"({string.Join(", ", c.Parameters.Select(p => FormatTypeName(p.ParameterType)))})"));
-                Fail($"[HarmonyPatch] on {ownerLabel}: '{gameType.Name}.{classLevelMethod}' has {candidates.Count} overloads in Valheim 1.0.21 ({actualSigs}) — disambiguate with typeof(...) parameter array to avoid AmbiguousMatchException!");
+                Fail($"[HarmonyPatch] on {ownerLabel}: '{gameType.Name}.{classLevelMethod}' has {candidates.Count} overloads in Valheim {gameVersion} ({actualSigs}) — disambiguate with typeof(...) parameter array to avoid AmbiguousMatchException!");
                 return;
             }
             Pass($"[HarmonyPatch] {ownerLabel} -> {gameType.Name}.{classLevelMethod}");
         }
+    }
+
+    private static string TryReadGameVersion(List<ModuleDefinition> modules)
+    {
+        ModuleDefinition? valheimMod = modules.FirstOrDefault(m => m.Name == "assembly_valheim.dll");
+        return valheimMod is not null ? ReadGameVersion(valheimMod) : "1.0.32";
     }
 
     private static string ReadGameVersion(ModuleDefinition module)

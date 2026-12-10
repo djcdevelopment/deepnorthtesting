@@ -1,8 +1,8 @@
 {
   "name": "Unswayed",
-  "version_number": "1.0.6",
+  "version_number": "1.0.7",
   "website_url": "https://github.com/djcdevelopment/deepnorthtesting",
-  "description": "Valheim 1.0-1.0.21 camera and locomotion stabilizer for stride bobbing, shake, and close-quarters camera crushing.",
+  "description": "Valheim 1.0-1.0.32 camera and locomotion stabilizer for stride bobbing, shake, and close-quarters camera crushing.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2202"
   ]

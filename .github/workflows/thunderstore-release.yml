@@ -6,7 +6,7 @@ on:
       game_version:
         description: Exact installed Valheim version required on the test runner
         required: true
-        default: 1.0.21
+        default: 1.0.32
         type: string
       evidence_run_id:
         description: Committed Linux-verified evidence run ID (empty runs the Windows boot pipeline)
