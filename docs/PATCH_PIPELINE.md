@@ -81,7 +81,7 @@ The automated runtime gate proves that each exact DLL initializes on the target 
 
 ## Publishing Linux-verified candidates
 
-Valheim 1.0.21 was published by [release run 41055050417](https://github.com/djcdevelopment/deepnorthtesting/actions/runs/41055050417) using Linux evidence `20261030T115435Z`. The exact ZIPs, configuration sidecars and runtime logs remain locally in `artifacts/compatibility/valheim-1.0.21/20261030T115435Z/`; the temporary tracked copies were removed after the successful publication. The compatibility document records their hashes, boot results and verified live versions.
+Valheim 1.0.32 was published by [release run 48542517588](https://github.com/djcdevelopment/deepnorthtesting/actions/runs/48542517588) using Linux evidence `20261210T120625Z` (following Valheim 1.0.21 [release run 41055050417](https://github.com/djcdevelopment/deepnorthtesting/actions/runs/41055050417) / `20261030T115435Z`). The exact ZIPs, configuration sidecars and runtime logs remain locally in `artifacts/compatibility/valheim-1.0.32/20261210T120625Z/`; the temporary tracked copies were removed after the successful publication. The compatibility document records their hashes, boot results and verified live versions.
 
 For future Linux-verified releases, temporarily commit the complete passing evidence run and dispatch `thunderstore-release.yml` with `game_version` and `evidence_run_id`. A non-empty evidence ID selects `windows-latest`, verifies the committed status and package hashes, rechecks that candidate versions are newer than live, and uploads the exact ZIPs. Leaving the evidence ID empty uses the existing self-hosted `OMEN-valheim` Windows build-and-boot pipeline.
 

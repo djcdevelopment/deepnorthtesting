@@ -41,3 +41,19 @@ The exact five ZIPs were checked against Thunderstore's live API. Each candidate
 This evidence supports package compatibility and clean initialization on 1.0.32. It does not claim a full gameplay regression pass. Achievement unlock, death/respawn, live sonar, crypt camera and photographic capture scenarios should be repeated when feature code changes.
 
 Raw evidence: `artifacts/compatibility/valheim-1.0.32/20261210T120625Z/`.
+
+## Thunderstore release
+
+The fleet update was officially released to Thunderstore via GitHub Actions release workflow run [`48542517588`](https://github.com/djcdevelopment/deepnorthtesting/actions/runs/48542517588) with environment approval on `thunderstore-production`. The workflow reused Linux runtime evidence `20261210T120625Z` and published the exact runtime-verified ZIPs.
+
+| Mod | Released version | Previous version | Status | Live package URL |
+|---|---:|---:|---|---|
+| **IsModded** | `1.0.9` | `1.0.8` | Published | https://thunderstore.io/c/valheim/p/djcdevelopment/IsModded/ |
+| **SelfieStick** | `0.3.7` | `0.3.6` | Published | https://thunderstore.io/c/valheim/p/djcdevelopment/SelfieStick/ |
+| **TotemSentinel** | `1.5.7` | `1.5.6` | Published | https://thunderstore.io/c/valheim/p/djcdevelopment/TotemSentinel/ |
+| **Unfaded** | `1.0.13` | `1.0.12` | Published | https://thunderstore.io/c/valheim/p/djcdevelopment/Unfaded/ |
+| **Unswayed** | `1.0.7` | `1.0.6` | Published | https://thunderstore.io/c/valheim/p/djcdevelopment/Unswayed/ |
+
+All five live package versions and their `1.0.32` descriptions were independently verified through cache-bypassed Thunderstore API reads. The downloaded publish receipt marks all five as `published`; each receipt SHA-256 matches the package hash in the runtime matrix above.
+
+Raw evidence and candidate ZIPs remain local under `artifacts/compatibility/valheim-1.0.32/20261210T120625Z/`; their temporary tracked copies were removed after publishing. The downloaded publication receipt and live API verification are local under `artifacts/receipt-48542517588/`. GitHub Actions retains the uploaded candidates and publication receipt as 30-day artifacts.
