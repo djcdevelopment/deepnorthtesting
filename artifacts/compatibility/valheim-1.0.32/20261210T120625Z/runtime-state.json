@@ -1,0 +1,8 @@
+{
+  "run_id": "20261210T120625Z",
+  "started_utc": "2026-12-10T12:06:25.530788+00:00",
+  "runtime_finished_utc": "2026-12-10T12:07:39.348597+00:00",
+  "original_profile_target": "/home/derek/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins_local",
+  "restored_profile_target": "/home/derek/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins_local",
+  "profile_restored": true
+}

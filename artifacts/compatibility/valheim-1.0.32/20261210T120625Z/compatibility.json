@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "run_id": "20261210T120625Z",
+  "started_utc": "2026-12-10T12:06:25.530788+00:00",
+  "finished_utc": "2026-12-10T12:07:39.348597+00:00",
+  "status": "pass",
+  "error": null,
+  "game": {
+    "name": "Valheim",
+    "expected_version": "1.0.32",
+    "detected_version": "1.0.32",
+    "assembly_sha256": "FA514FD72A2A87B209EB38F8123F16F6717C0635F2ADB6371EF22FC3DAABEF28",
+    "assembly_last_write_utc": "2026-12-10T12:02:06.682795+00:00",
+    "steam_build_id": "27032906"
+  },
+  "environment": {
+    "machine": "omen-linux",
+    "game_path": "/home/derek/.local/share/Steam/steamapps/common/Valheim",
+    "profile_manager_root": "/home/derek/work/valheim-profile-engine",
+    "workspace_root": "/home/derek/work",
+    "original_profile_target": "/home/derek/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins_local",
+    "original_profile_name": "plugins_local",
+    "display": ":0",
+    "profile_restored": true,
+    "runtime_bepinex": "5.4.23.3 / BepInExPack 5.4.2333",
+    "declared_bepinex_dependency": "denikson-BepInExPack_Valheim-5.4.2202"
+  },
+  "stages": [
+    {
+      "name": "metadata",
+      "status": "pass",
+      "detail": "5 synchronized candidate versions"
+    },
+    {
+      "name": "game-signatures",
+      "status": "pass",
+      "detail": "Valheim 1.0.32; FA514FD72A2A87B209EB38F8123F16F6717C0635F2ADB6371EF22FC3DAABEF28"
+    },
+    {
+      "name": "build",
+      "status": "pass",
+      "detail": "5 Release builds; logs retained"
+    },
+    {
+      "name": "isolated-runtime",
+      "status": "pass",
+      "detail": "5 isolated main-menu scene boots, Steam initialized, zero matched BepInEx/Unity exceptions; original symlink restored"
+    },
+    {
+      "name": "package",
+      "status": "pass",
+      "detail": "5 tcli ZIPs with matching DLL bytes and configuration sidecars"
+    },
+    {
+      "name": "thunderstore-version",
+      "status": "pass",
+      "detail": "Every candidate is strictly newer than its live package"
+    }
+  ],
+  "mods": [
+    {
+      "name": "IsModded",
+      "package_version": "1.0.9",
+      "supported_game_versions": "1.0.0-1.0.32",
+      "build": "pass",
+      "signature_audit": "pass",
+      "isolated_boot": "pass",
+      "boot_seconds": 12.011,
+      "dll_sha256": "01DB7382D184CA66D586FEF9DB0B86250F1CA1044FDF27AD06019A023CFFC714",
+      "log": "logs/IsModded.log",
+      "package": "packages/djcdevelopment-IsModded-1.0.9.zip",
+      "package_sha256": "B20B5F575C38A56D54B0EC9678FFB75D088BEBE60D47B81FF3E627083202AE95",
+      "plugin_name": "IsModded",
+      "main_menu_evidence": true,
+      "steam_initialized": true,
+      "runtime_error_matches": 0,
+      "unity_log": "logs/IsModded.unity.log"
+    },
+    {
+      "name": "SelfieStick",
+      "package_version": "0.3.7",
+      "supported_game_versions": "1.0.0-1.0.32",
+      "build": "pass",
+      "signature_audit": "pass",
+      "isolated_boot": "pass",
+      "boot_seconds": 12.011,
+      "dll_sha256": "32F20113CAD9FE40719444C967F4DD391ED3E37F4262456CE2DA9B50DFD2C187",
+      "log": "logs/SelfieStick.log",
+      "package": "packages/djcdevelopment-SelfieStick-0.3.7.zip",
+      "package_sha256": "644DDCEF895D5E3C42603FC19EEC313C1FC50419827562930AE22A2DB57A562F",
+      "plugin_name": "Camera Proof",
+      "main_menu_evidence": true,
+      "steam_initialized": true,
+      "runtime_error_matches": 0,
+      "unity_log": "logs/SelfieStick.unity.log"
+    },
+    {
+      "name": "Unfaded",
+      "package_version": "1.0.13",
+      "supported_game_versions": "1.0.0-1.0.32",
+      "build": "pass",
+      "signature_audit": "pass",
+      "isolated_boot": "pass",
+      "boot_seconds": 12.011,
+      "dll_sha256": "FA377C062118974A9D22B590ED5932917275D644BC3BB8BA9C783D06315C2A6C",
+      "log": "logs/Unfaded.log",
+      "package": "packages/djcdevelopment-Unfaded-1.0.13.zip",
+      "package_sha256": "9B31E868A3CBF301863FBA2839553C44C071D1F6E50C63E23E204FD160C4A37F",
+      "plugin_name": "Unfaded",
+      "main_menu_evidence": true,
+      "steam_initialized": true,
+      "runtime_error_matches": 0,
+      "unity_log": "logs/Unfaded.unity.log"
+    },
+    {
+      "name": "TotemSentinel",
+      "package_version": "1.5.7",
+      "supported_game_versions": "1.0.0-1.0.32",
+      "build": "pass",
+      "signature_audit": "pass",
+      "isolated_boot": "pass",
+      "boot_seconds": 12.011,
+      "dll_sha256": "9025FE49B9123EF5F52C56EA83A9E01221526B45E946A24C0C0E2EB7DEC1B018",
+      "log": "logs/TotemSentinel.log",
+      "package": "packages/djcdevelopment-TotemSentinel-1.5.7.zip",
+      "package_sha256": "98A97F33A1222F21B9AF20C1515B761E3C51F778D5280DB6537F60509717F47E",
+      "plugin_name": "TotemSentinel",
+      "main_menu_evidence": true,
+      "steam_initialized": true,
+      "runtime_error_matches": 0,
+      "unity_log": "logs/TotemSentinel.unity.log"
+    },
+    {
+      "name": "Unswayed",
+      "package_version": "1.0.7",
+      "supported_game_versions": "1.0.0-1.0.32",
+      "build": "pass",
+      "signature_audit": "pass",
+      "isolated_boot": "pass",
+      "boot_seconds": 12.011,
+      "dll_sha256": "9E4B9C05C000F1931FEA5310035BF0AF6841D1959CEEAF0D7136C01F60F8DB09",
+      "log": "logs/Unswayed.log",
+      "package": "packages/djcdevelopment-Unswayed-1.0.7.zip",
+      "package_sha256": "191FECC54E2BB0C5AFF8C631126D1A4A78015B660E80C2DEA5A070A6DC138EEA",
+      "plugin_name": "Unswayed",
+      "main_menu_evidence": true,
+      "steam_initialized": true,
+      "runtime_error_matches": 0,
+      "unity_log": "logs/Unswayed.unity.log"
+    }
+  ],
+  "limitations": [
+    "Main-menu initialization only; no gameplay regression coverage."
+  ]
+}

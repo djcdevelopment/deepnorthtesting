@@ -1,0 +1,21 @@
+Building [36mdjcdevelopment-TotemSentinel-1.5.7[0m
+
+Output path [36m/home/derek/work/totemalert/dist/djcdevelopment-TotemSentinel-1.5.7.zip[0m
+
+Planning for files to include in build
+--------------------------------------
+[2mPlanned for /icon.png[0m
+[2mPlanned for /README.md[0m
+[2mPlanned for /manifest.json[0m
+
+Mapping [2m./bin/Release/TotemSentinel.dll[0m to [2m/TotemSentinel.dll[0m
+[2mPlanned for /TotemSentinel.dll[0m
+
+Writing configured files
+------------------------
+[2mWriting /icon.png[0m
+[2mWriting /README.md[0m
+[2mWriting /manifest.json[0m
+[2mWriting /TotemSentinel.dll[0m
+
+[32mSuccessfully built [36mdjcdevelopment-TotemSentinel-1.5.7[0m[32m[0m
